@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# conda/venv
+envs/
+
+# 학습 산출물 (무겁거나 재생성됨)
+runs/
+wandb/
+videos/
+#*.zip
+
+# 정규화 통계는 정책이랑 짝이라 올릴A지 결정 필요 (아래 설명)
+# vec_normalize.pkl
