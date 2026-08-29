@@ -3,9 +3,19 @@ import torch.nn as nn
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
 from stable_baselines3.common.env_util import make_vec_env
+from wrappers import AntBouncePenalty
+
+def make_env():
+    e = gym.make("Ant-v5")
+    return AntBouncePenalty(e)
 
 def main():
-    env = make_vec_env("Ant-v5", n_envs=8, vec_env_cls=SubprocVecEnv)
+    env = make_vec_env(
+        make_env,
+        n_envs=8,
+        vec_env_cls=SubprocVecEnv,
+        #env_kwargs=dict(ctrl_cost_weight = 0.7)
+        )
     env = VecNormalize(env, norm_obs=True, norm_reward=True)
 
     policy_kwargs = dict(
@@ -30,11 +40,11 @@ def main():
         verbose=1,
         tensorboard_log="./runs/"
     )
-    
+     
     model.learn(total_timesteps=3000000)
 
-    model.save("ppo_ant1")
-    env.save("vec_normalize.pkl")
+    model.save("ppo_ant_zpenalty")
+    env.save("vec_normalize_zpenalty.pkl")
 
 if __name__ == "__main__":
     main()
