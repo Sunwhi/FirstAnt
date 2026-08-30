@@ -7,7 +7,7 @@ from wrappers import AntBouncePenalty
 
 def make_env():
     e = gym.make("Ant-v5")
-    return AntBouncePenalty(e)
+    return AntBouncePenalty(e, bounce_penalty=1.2,  x_speed_penalty=1.0)
 
 def main():
     env = make_vec_env(
@@ -38,13 +38,13 @@ def main():
         learning_rate=3e-4,
         policy_kwargs=policy_kwargs,
         verbose=1,
-        tensorboard_log="./runs/"
+        tensorboard_log="./runs/ppo_ant_zpen_x_velpen"
     )
      
     model.learn(total_timesteps=3000000)
 
-    model.save("ppo_ant_zpenalty")
-    env.save("vec_normalize_zpenalty.pkl")
+    model.save("ppo_ant_zpen_x_velpen")
+    env.save("vec_normalize_zpenalty_xvelpen.pkl")
 
 if __name__ == "__main__":
     main()

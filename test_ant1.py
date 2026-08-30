@@ -1,4 +1,5 @@
 import gymnasium as gym
+import numpy as np
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize, VecVideoRecorder
 from wrappers import AntBouncePenalty
@@ -9,11 +10,11 @@ def make_env():
 
 def main():
     env = DummyVecEnv([make_env])
-    env = VecNormalize.load("vec_normalize_zpenalty.pkl", env)
+    env = VecNormalize.load("vec_normalize_zpenalty_xvelpen.pkl", env)
     env.training = False
     env.norm_reward = False
 
-    model = PPO.load("ppo_ant_zpenalty", env=env)
+    model = PPO.load("ppo_ant_zpen_x_velpen", env=env)
 
     env = VecVideoRecorder(
         env, "videos/",
@@ -23,9 +24,19 @@ def main():
     )
 
     obs = env.reset()
+
+    speeds = []
     for _ in range(1000):
         action, _ = model.predict(obs, deterministic=True)
-        obs, _, done, _ = env.step(action)
+        obs, _, done, info = env.step(action)
+        speed = info[0]["x_velocity"]
+        speeds.append(speed)
+
+    speeds = np.array(speeds)
+    print(f"평균: {np.mean(speeds):.2f}")
+    print(f"최대: {np.max(speeds):.2f}")
+    print(f"최소: {np.min(speeds):.2f}")
+    print(f"상위 10%: {np.percentile(speeds, 90):.2f}")
 
     env.close()
 
