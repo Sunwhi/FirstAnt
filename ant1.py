@@ -5,6 +5,8 @@ from stable_baselines3.common.vec_env import SubprocVecEnv, VecNormalize
 from stable_baselines3.common.env_util import make_vec_env
 from wrappers import AntBouncePenalty
 
+EXP = "experiments/05_새실험이름"   # 새로 학습할 때마다 바꾸기
+
 def make_env():
     e = gym.make("Ant-v5")
     return AntBouncePenalty(e, bounce_penalty=1.2,  x_speed_penalty=1.0)
@@ -43,8 +45,8 @@ def main():
      
     model.learn(total_timesteps=3000000)
 
-    model.save("ppo_ant_zpen_x_velpen")
-    env.save("vec_normalize_zpenalty_xvelpen.pkl")
+    model.save(f"{EXP}/model")
+    env.save(f"{EXP}/vec_normalize.pkl")
 
 if __name__ == "__main__":
     main()
