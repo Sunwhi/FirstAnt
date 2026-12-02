@@ -45,4 +45,4 @@ python eval_speed.py   # 전체 실험 속도 평가
 ## 다음 단계
 
 직접 설계한 사족 캐릭터(MJCF)로 넘어가 PD 제어 기반 목표 추종 → Unreal Engine 이식 → 적대적 모방 학습(AMP) 순서로 진행할 계획입니다.
-→ Leaper
+→ [Leaper](https://github.com/Sunwhi/Leaper)
